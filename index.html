@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Red Maple Shifts</title>
+<meta name="theme-color" content="#721516">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="RM Shifts">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+html,body{margin:0;height:100%;background:#fff}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
+</style>
+</head>
+<body>
+<iframe id="app" title="Red Maple Shifts" allow="clipboard-write"></iframe>
+<script>
+(function(){
+  var APP='https://script.google.com/macros/s/AKfycbzyCWpDqOKouSm-wvTAXylE1sqj9qfwsgxVLCpEeSltMAHJ-F7b7a0QXT88Ah7Jy6TBlg/exec';
+  var KEY='rm_shifts_token', t='';
+  try{t=new URLSearchParams(location.search).get('t')||''}catch(e){}
+  t=t.replace(/[^\w-]/g,'');
+  try{if(t)localStorage.setItem(KEY,t);else t=localStorage.getItem(KEY)||''}catch(e){}
+  document.getElementById('app').src=APP+(t?'?t='+encodeURIComponent(t):'');
+  // The app tells this page when someone signs in or out, so the home-screen icon remembers them.
+  addEventListener('message',function(ev){
+    if(!/^https:\/\/[\w.-]+\.googleusercontent\.com$/.test(ev.origin))return;
+    var d=ev.data;if(!d||typeof d!=='object'||!('rmShiftsToken' in d))return;
+    var v=String(d.rmShiftsToken||'').replace(/[^\w-]/g,'');
+    try{v?localStorage.setItem(KEY,v):localStorage.removeItem(KEY)}catch(e){}
+  });
+})();
+</script>
+</body>
+</html>
